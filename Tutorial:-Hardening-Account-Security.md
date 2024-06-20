@@ -19,7 +19,7 @@ The primary key called the `owner` is typically stored on the user's device. A s
 | Cancel Escape           | X     | X        |                                          |
 | Upgrade                 | X     | X        |                                          |
 
-Detailed description of ArgentX account can be found [here] (https://github.com/argentlabs/argent-contracts-starknet/tree/main/src/account).
+Detailed description of ArgentX account can be found [here](https://github.com/argentlabs/argent-contracts-starknet/tree/main/src/account).
 
 
 ### Step 1: Add a Guardian
@@ -31,7 +31,7 @@ paradex-cli add-guardian PUB_KEY --env ENVIRONMENT
 ```
 
 - `PUB_KEY`: The public key of the guardian.
-- `ENVIRONMENT`: The environment you are using (e.g., `testnet, prod`).
+- `ENVIRONMENT`: The environment you are using (e.g., `testnet, prod`). Default is `testnet`.
 
 ### Step 2: Add a Guardian Backup (Optional)
 
@@ -44,7 +44,7 @@ paradex-cli add-guardian-backup PUB_KEY --env ENVIRONMENT
 ```
 
 - `PUB_KEY`: The public key of the backup guardian.
-- `ENVIRONMENT`: The environment you are using (e.g., `testnet, prod`).
+- `ENVIRONMENT`: The environment you are using (e.g., `testnet, prod`). Default is `testnet`.
 
 ### Step 3: Prepare a Transaction
 
@@ -56,7 +56,7 @@ paradex-cli withdraw-to-l1 L1_ADDRESS AMOUNT --env ENVIRONMENT
 
 - `L1_ADDRESS`: The L1 address to withdraw to.
 - `AMOUNT`: The amount to withdraw.
-- `ENVIRONMENT`: The environment you are using (e.g., `testnet, prod`).
+- `ENVIRONMENT`: The environment you are using (e.g., `testnet, prod`). Default is `testnet`.
 
 This transaction would require signatures from main account signer and one of the guardians. 
 A file will be created containing transaction details used in the following steps.
@@ -70,7 +70,7 @@ paradex-cli sign-invoke-tx TX_FILE_PATH --env ENVIRONMENT
 ```
 
 - `TX_FILE_PATH`: The file path to the prepared transaction JSON.
-- `ENVIRONMENT`: The environment you are using (e.g., `testnet, prod`).
+- `ENVIRONMENT`: The environment you are using (e.g., `testnet, prod`). Default is `testnet`.
 
 Separately, need to sign with guardian key:
 
