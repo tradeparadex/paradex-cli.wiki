@@ -1,5 +1,3 @@
-## Paradex CLI Tutorial: Hardening Account Security
-
 This tutorial will guide you through using the Paradex CLI to enhance the security of your account by adding a guardian, adding a backup guardian, and preparing, signing, and submitting a transaction.
 
 Paradex Account contract is based on ArgentX account implementation. 
@@ -107,13 +105,30 @@ Here is an example workflow of the entire process:
    ```
 
 3. **Sign the Prepared Transaction**:
+ 
+Owner:
+
    ```sh
-   paradex-cli sign-invoke-tx prepared_tx.json --env testnet
+   paradex-cli sign-invoke-tx withdrawToL1.json --env testnet
+   ```
+Guardian:
+   ```sh
+   paradex-cli sign-invoke-tx withdrawToL1.json --env testnet
    ```
 
 4. **Submit the Signed Transaction**:
    ```sh
-   paradex-cli submit-invoke-tx prepared_tx.json sig1.json sig2.json --env testnet
+   paradex-cli submit-invoke-tx withdrawToL1.json withdrawToL1-0xsigner.sig withdrawToL1-0xguardian.sig --env testnet
    ```
 
 By following these steps, you can effectively harden the security of your account using the Paradex CLI.
+
+## Limitations and impact on normal operations
+
+Once guardian is added each operation from the account requires 2 signatures. 
+
+Deposits from Ethereum would not require multiple signatures as long as you use depositWithMessage on Ethereum. This will deposit funds directly to paraclear without need for additional steps on Paradex appchain.
+
+Withdrawals, transfers and deposits on appchain would require multiple signature to be provided. Relevant commands are available in CLI. 
+
+Paradex webapp currently doesn't support hardened accounts transparently. Deposits, withdrawals, transfer actions (or some transfers) will not work. 
