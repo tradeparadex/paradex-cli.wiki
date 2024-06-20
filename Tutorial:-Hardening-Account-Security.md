@@ -127,6 +127,8 @@ By following these steps, you can effectively harden the security of your accoun
 
 Once guardian is added each operation from the account requires 2 signatures. 
 
+Orders sent to Paradex API still need to be signed by Signer key. Guardian keys are not recognised for order submission or JWT token generation.
+
 Deposits from Ethereum would not require multiple signatures as long as you use depositWithMessage on Ethereum. This will deposit funds directly to paraclear without need for additional steps on Paradex appchain.
 
 Withdrawals, transfers and deposits on appchain would require multiple signature to be provided. Relevant commands are available in CLI. 
