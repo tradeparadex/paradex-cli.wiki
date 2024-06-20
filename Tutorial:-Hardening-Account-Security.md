@@ -2,6 +2,26 @@
 
 This tutorial will guide you through using the Paradex CLI to enhance the security of your account by adding a guardian, adding a backup guardian, and preparing, signing, and submitting a transaction.
 
+Paradex Account contract is based on ArgentX account implementation. 
+
+The primary key called the `owner` is typically stored on the user's device. A second key called the `guardian` acts both as a co-validator for typical operations of the wallet, and as the trusted actor that can recover the wallet in case the `owner` key is lost or compromised. In a typical setting the `guardian` key is managed by an off-chain service to enable fraud monitoring (e.g. trusted contacts, daily limits, etc) and recovery.
+
+| Action                  | Owner | Guardian | Comments                                 |
+| ----------------------- | ----- | -------- | ---------------------------------------- |
+| Multicall               | X     | X        |                                          |
+| Change Owner            | X     | X        |                                          |
+| Change Guardian         | X     | X        |                                          |
+| Change Guardian Backup  | X     | X        |                                          |
+| Trigger Escape Guardian | X     |          | Can override an escape owner in progress |
+| Trigger Escape Owner    |       | X        | Fail if escape guardian in progress      |
+| Escape Guardian         | X     |          | After security period                    |
+| Escape Owner            |       | X        | After security period                    |
+| Cancel Escape           | X     | X        |                                          |
+| Upgrade                 | X     | X        |                                          |
+
+Detailed description of ArgentX account can be found [here] (https://github.com/argentlabs/argent-contracts-starknet/tree/main/src/account).
+
+
 ### Step 1: Add a Guardian
 
 A guardian adds an additional layer of security to your account. Run the following command to add a guardian:
