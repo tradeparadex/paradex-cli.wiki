@@ -25,10 +25,10 @@ Detailed description of ArgentX account can be found [here](https://github.com/a
 A guardian adds an additional layer of security to your account. Run the following command to add a guardian:
 
 ```sh
-paradex-cli add-guardian PUB_KEY --env ENVIRONMENT
+paradex-cli add-guardian GUARDIAN_PARADEX_L2_PUBKEY --env ENVIRONMENT
 ```
 
-- `PUB_KEY`: The public key of the guardian.
+- `GUARDIAN_PARADEX_L2_PUBKEY`: The public key of the guardian wallet on Paradex chain (L2).
 - `ENVIRONMENT`: The environment you are using (e.g., `testnet, prod`). Default is `testnet`.
 
 ### Step 2: Add a Guardian Backup (Optional)
@@ -38,21 +38,21 @@ Adding guardian backup after guardian will require multiple signatures.
 Run the following command to add a backup guardian:
 
 ```sh
-paradex-cli add-guardian-backup PUB_KEY --env ENVIRONMENT
+paradex-cli add-guardian-backup GUARDIAN_BACKUP_PARADEX_L2_PUBKEY --env ENVIRONMENT
 ```
 
-- `PUB_KEY`: The public key of the backup guardian.
+- `GUARDIAN_BACKUP_PARADEX_L2_PUBKEY`: The public key of the backup guardian wallet on Paradex chain (L2).
 - `ENVIRONMENT`: The environment you are using (e.g., `testnet, prod`). Default is `testnet`.
 
 ### Step 3: Prepare a Transaction
 
-Prepare a transaction for invoking a contract method securely. For example, if you want to withdraw to L1:
+Prepare a transaction for invoking a contract method securely. For example, if you want to withdraw to Ethereum:
 
 ```sh
-paradex-cli withdraw-to-l1 L1_ADDRESS AMOUNT --env ENVIRONMENT
+paradex-cli withdraw-to-l1 ETH_ADDRESS AMOUNT --env ENVIRONMENT
 ```
 
-- `L1_ADDRESS`: The L1 address to withdraw to.
+- `ETH_ADDRESS`: The Ethereum account to withdraw to.
 - `AMOUNT`: The amount to withdraw.
 - `ENVIRONMENT`: The environment you are using (e.g., `testnet, prod`). Default is `testnet`.
 
@@ -96,7 +96,7 @@ Here is an example workflow of the entire process:
 
 1. **Add a Guardian**:
    ```sh
-   paradex-cli add-guardian 0xGuardianPubKey --env testnet
+   paradex-cli add-guardian 0xGuardianParadexL2PubKey --env testnet
    ```
 
 2. **Prepare a Transaction to Withdraw to L1**:
