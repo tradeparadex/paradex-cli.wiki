@@ -25,6 +25,8 @@ Detailed description of ArgentX account can be found [here](https://github.com/a
 A guardian adds an additional layer of security to your account. Run the following command to add a guardian:
 
 ```sh
+export PARADEX_ACCOUNT_ADDRESS=0xPARADEX_ACCOUNT_ADDRESS
+export PARADEX_ACCOUNT_KEY=<paradex account private key>
 paradex-cli add-guardian GUARDIAN_PARADEX_L2_PUBKEY --env ENVIRONMENT
 ```
 
@@ -64,6 +66,8 @@ A file will be created containing transaction details used in the following step
 After preparing the transaction, sign it using your signer key:
 
 ```sh
+export PARADEX_ACCOUNT_ADDRESS=0xPARADEX_ACCOUNT_OWNER_ADDRESS
+export PARADEX_ACCOUNT_KEY=<paradex account private key>
 paradex-cli sign-invoke-tx TX_FILE_PATH --env ENVIRONMENT
 ```
 
@@ -73,6 +77,8 @@ paradex-cli sign-invoke-tx TX_FILE_PATH --env ENVIRONMENT
 Separately, need to sign with guardian key:
 
 ```sh
+export PARADEX_ACCOUNT_ADDRESS=0xPARADEX_ACCOUNT_GUARDIAN_ADDRESS
+export PARADEX_ACCOUNT_KEY=<paradex guardian private key>
 paradex-cli sign-invoke-tx TX_FILE_PATH --env ENVIRONMENT
 ```
 This step will create a file with `.sig` extension which needs to be available for transaction submission.
