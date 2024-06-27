@@ -17,7 +17,7 @@ The primary key called the `owner` is typically stored on the user's device. A s
 | Cancel Escape           | X     | X        |                                          |
 | Upgrade                 | X     | X        |                                          |
 
-Detailed description of ArgentX account can be found [here](https://github.com/argentlabs/argent-contracts-starknet/tree/main/src/account).
+Detailed description of ArgentX account can be found [here](https://github.com/argentlabs/argent-contracts-starknet/tree/v0.2.3.1).
 
 
 ### Step 1: Add a Guardian
