@@ -6,16 +6,16 @@ The primary key called the `owner` is typically stored on the user's device. A s
 
 | Action                  | Owner | Guardian | Comments                                 |
 | ----------------------- | ----- | -------- | ---------------------------------------- |
-| Multicall               | X     | X        |                                          |
-| Change Owner            | X     | X        |                                          |
-| Change Guardian         | X     | X        |                                          |
-| Change Guardian Backup  | X     | X        |                                          |
-| Trigger Escape Guardian | X     |          | Can override an escape owner in progress |
-| Trigger Escape Owner    |       | X        | Fail if escape guardian in progress      |
-| Escape Guardian         | X     |          | After security period                    |
-| Escape Owner            |       | X        | After security period                    |
-| Cancel Escape           | X     | X        |                                          |
-| Upgrade                 | X     | X        |                                          |
+| Multicall               | ✅     | ✅        |                                          |
+| Change Owner            | ✅     | ✅        |                                          |
+| Change Guardian         | ✅     | ✅        |                                          |
+| Change Guardian Backup  | ✅     | ✅        |                                          |
+| Trigger Escape Guardian | ✅     |          | Can override an escape owner in progress |
+| Trigger Escape Owner    |        | ✅        | Fail if escape guardian in progress      |
+| Escape Guardian         | ✅     |          | After security period                    |
+| Escape Owner            |       | ✅        | After security period                    |
+| Cancel Escape           | ✅     | ✅        |                                          |
+| Upgrade                 | ✅     | ✅        |                                          |
 
 Detailed description of ArgentX account can be found [here](https://github.com/argentlabs/argent-contracts-starknet/tree/v0.2.3.1).
 
